@@ -27,12 +27,12 @@ function get(obj,...paths){for(const p of paths){const v=p.split('.').reduce((a,
 function card(label,value){const d=document.createElement('div');d.className='detail';const s=document.createElement('strong');s.textContent=label;const v=document.createElement('span');v.textContent=typeof value==='object'?JSON.stringify(value):String(value);d.append(s,v);return d}
 function getActiveSpecializations(data){
   const root=data?.specializations||{};
-  const groups=root.specialization_groups||[];
-  for(const group of groups){
-    const specs=group.specializations||[];
-    const active=specs.find(s=>s.is_active===true);
-    if(active)return [active];
+const groups=root.specialization_groups||[];
+for(const group of groups){
+  if(group.is_active===true){
+    return group.specializations||[];
   }
+}
   if(root.active_specialization)return [root.active_specialization];
   if(Array.isArray(root.specializations)){
     const active=root.specializations.find(s=>s.is_active===true);
