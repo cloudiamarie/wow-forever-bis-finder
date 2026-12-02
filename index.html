@@ -6,23 +6,182 @@
 <style>
 :root{color-scheme:dark;--bg:#171225;--panel:#241c35;--panel2:#302443;--text:#f7f0ff;--muted:#c4b6d6;--pink:#f2a8d5;--purple:#b9a1ff;--line:#49385e;--good:#9ee6c0;--bad:#ff9d9d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#352447 0,#171225 58%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(900px,100% - 32px);margin:38px auto 60px}.hero{text-align:center;margin-bottom:26px}.eyebrow{color:var(--pink);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1;margin:8px 0;color:#fff}h2{font-size:1.2rem;margin:0 0 12px}.sub{color:var(--muted);max-width:620px;margin:0 auto}.panel{background:linear-gradient(145deg,#2b213c,#211a30);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 14px 35px #09061055}.formgrid{display:grid;grid-template-columns:1fr 1.5fr auto;gap:12px;align-items:end}label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:6px}input,select{width:100%;background:#171225;color:var(--text);border:1px solid #65527c;border-radius:10px;padding:12px;font:inherit}button{background:linear-gradient(100deg,#d98bc1,#a98cf4);color:#1b1427;border:0;border-radius:10px;padding:12px 18px;font-weight:800;font:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.hint,.muted{color:var(--muted);font-size:.9rem}.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#171225;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.status.good{color:var(--good)}.status.bad{color:var(--bad)}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.detail{background:#171225;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.detail strong{display:block;color:var(--pink);font-size:.82rem;margin-bottom:4px}.detail span{overflow-wrap:anywhere}.upgrade{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.slot{width:42px;height:42px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;color:var(--purple);font-weight:800;flex:none}.notice{border-left:3px solid var(--pink);padding:10px 14px;color:var(--muted);background:#17122588;border-radius:0 10px 10px 0;font-size:.9rem}.hidden{display:none}footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
+main{width:min(900px,100% - 32px);margin:38px auto 60px}.hero{text-align:center;margin-bottom:26px}.eyebrow{color:var(--pink);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1;margin:8px 0;color:#fff}h2{font-size:1.2rem;margin:0 0 12px}.sub{color:var(--muted);max-width:620px;margin:0 auto}.panel{background:linear-gradient(145deg,#2b213c,#211a30);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 14px 35px #09061055}.formgrid{display:grid;grid-template-columns:1fr 1.5fr auto;gap:12px;align-items:end}label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:6px}input,select{width:100%;background:#171225;color:var(--text);border:1px solid #65527c;border-radius:10px;padding:12px;font:inherit}button{background:linear-gradient(100deg,#d98bc1,#a98cf4);color:#1b1427;border:0;border-radius:10px;padding:12px 18px;font-weight:800;font:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.hint,.muted{color:var(--muted);font-size:.9rem}.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#171225;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.status.good{color:var(--good)}.status.bad{color:var(--bad)}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.detail{background:#171225;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.detail strong{display:block;color:var(--pink);font-size:.82rem;margin-bottom:4px}.detail span{overflow-wrap:anywhere}.upgrade{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.slot{width:42px;height:42px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;color:var(--purple);font-weight:800;flex:none}.notice{border-left:3px solid var(--pink);padding:10px 14px;color:var(--muted);background:#17122588;border-radius:0 10px 10px 0;font-size:.9rem}.hidden{display:none}footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}.item-title{color:var(--text);font-weight:750}.tag{display:inline-block;margin:4px 5px 0 0;padding:2px 7px;border-radius:7px;background:#49385e;color:#eadfff;font-size:.75rem}.upgrade-copy{min-width:0}.upgrade-copy .muted{overflow-wrap:anywhere}
 @media(max-width:650px){.formgrid{grid-template-columns:1fr}.formgrid button{width:100%}.details{grid-template-columns:1fr}.panel{padding:17px}}
 </style></head>
 <body><main>
-<header class="hero"><div class="eyebrow">A community gear helper</div><h1>WoW Forever BiS Finder</h1><p class="sub">Look up a WoW Forever character and inspect their Armory profile, specialization, and equipped gear.</p></header>
+<header class="hero"><div class="eyebrow">A community gear helper</div><h1>WoW Forever BiS Finder</h1><p class="sub">Look up a WoW Forever character, inspect their Armory gear, and find possible leveling upgrades.</p></header>
 <section class="panel"><h2>Find your character</h2><form id="lookupForm"><div class="formgrid"><div><label for="region">Region</label><select id="region"><option value="us">US</option><option value="eu">EU</option></select></div><div><label for="character">Character first and last name</label><input id="character" placeholder="e.g. Vextoria Marie" autocomplete="off" required maxlength="48"></div><button id="lookupButton" type="submit">Look up character</button></div></form><p class="hint">Enter the character's first and last name. No realm is needed.</p><div id="status" class="status" role="status">Ready. Enter a character name to begin.</div></section>
 <section id="characterPanel" class="panel hidden"><h2>Character information</h2><div id="characterDetails" class="details"></div><h2 style="margin-top:22px">Specialization</h2><div id="specDetails" class="details"></div><h2 style="margin-top:22px">Equipped gear</h2><div id="gearDetails"></div><details style="margin-top:16px"><summary>View raw Armory response</summary><pre id="raw" style="white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:.8rem"></pre></details></section>
-<section class="panel"><h2>Best-in-slot upgrades</h2><p class="notice">The Armory connection is the first milestone. This version retrieves character data; it does not yet calculate or rank five BiS upgrades. We still need a reliable WoW Forever item/drop data source and class/spec/level-specific rules before those recommendations can be accurate.</p><div class="upgrade"><div class="slot">1</div><div><strong>Upgrade recommendations are not connected yet</strong><div class="muted">Next development milestone</div></div></div></section>
+<section id="recommendationPanel" class="panel hidden"><h2>Leveling gear upgrades</h2><p class="notice">These are calculated suggestions from the WoW Forever community item dataset, not official Blizzard recommendations. The first version prioritizes caster stats and filters by character level and class. Source availability, faction restrictions, and some new Forever-only drops may not be fully represented yet. Always check the item tooltip and source before making a trip.</p><div id="recommendationStatus" class="muted" style="margin-top:12px">Recommendations will appear after a successful character lookup.</div><div id="recommendationDetails"></div></section>
+<section class="panel"><h2>About the recommendations</h2><p class="muted">The leveling finder uses item stats and level requirements from a community-maintained WoW Forever data project. Its data is updated independently of this website, so newly added or changed items may take time to appear.</p></section>
 <footer>World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. This fan-made tool is not affiliated with or endorsed by Blizzard Entertainment.</footer>
 </main>
 <script>
 const API_BASE = 'https://wow-forever-bis-api.cloudiamarie.workers.dev';
+const ITEM_DATA_URL = 'https://gblaku.github.io/wow-forever-kb/api/items.json';
 const form=document.getElementById('lookupForm'),button=document.getElementById('lookupButton'),statusBox=document.getElementById('status'),panel=document.getElementById('characterPanel');
+let itemDatabasePromise=null;
 function status(message,type=''){statusBox.textContent=message;statusBox.className='status '+type}
 function get(obj,...paths){for(const p of paths){const v=p.split('.').reduce((a,k)=>a&&a[k],obj);if(v!==undefined&&v!==null&&v!=='')return v}return 'Not provided by Armory'}
 function card(label,value){const d=document.createElement('div');d.className='detail';const s=document.createElement('strong');s.textContent=label;const v=document.createElement('span');v.textContent=typeof value==='object'?JSON.stringify(value):String(value);d.append(s,v);return d}
-function renderGear(data){const root=document.getElementById('gearDetails');root.replaceChildren();const items=data?.equipment?.equipped_items||data?.equipment?.items||[];if(!items.length){root.textContent='The response did not contain a recognizable equipped-items list. Expand “View raw Armory response” to inspect the returned structure.';return}
-items.forEach(item=>{const row=document.createElement('div');row.className='upgrade';const slot=document.createElement('div');slot.className='slot';slot.textContent=(item.slot?.type||item.slot?.name||'GEAR').toString().slice(0,4);const info=document.createElement('div');const name=document.createElement('strong');name.textContent=item.name||item.item?.name||'Unnamed item';const meta=document.createElement('div');meta.className='muted';meta.textContent=[item.level?.value?'Item level '+item.level.value:null,item.quality?.name,item.slot?.name].filter(Boolean).join(' · ');info.append(name,meta);row.append(slot,info);root.append(row)})}
-form.addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('character').value.trim();const region=document.getElementById('region').value;if(!name)return;button.disabled=true;button.textContent='Looking up…';panel.classList.add('hidden');status('Contacting the WoW Forever Armory…');try{const url=API_BASE+'/api/character?region='+encodeURIComponent(region)+'&name='+encodeURIComponent(name);const response=await fetch(url);const data=await response.json();if(!response.ok||data.error)throw new Error(data.error||'Lookup failed (HTTP '+response.status+').');document.getElementById('characterDetails').replaceChildren(card('Name',get(data.profile,'name')),card('Level',get(data.profile,'level')),card('Class',get(data.profile,'character_class.name','character_class.name')),card('Race',get(data.profile,'race.name')),card('Realm / ruleset','Not supplied by this lookup'));const specs=data.specializations?.specializations||data.specializations?.active_specialization?[data.specializations.active_specialization].filter(Boolean):[];const specRoot=document.getElementById('specDetails');specRoot.replaceChildren();if(Array.isArray(specs)&&specs.length){specs.forEach(s=>specRoot.append(card('Specialization',get(s,'specialization.name','name')),card('Role',get(s,'role.name'))))}else specRoot.append(card('Specialization','See raw response for available specialization data'));renderGear(data);document.getElementById('raw').textContent=JSON.stringify(data,null,2);panel.classList.remove('hidden');status('Character data retrieved successfully. The profile, equipment, and specialization responses were returned.','good')}catch(err){status('Lookup failed: '+err.message+'\n\nIf this mentions CORS or a network error, the Worker may need its ALLOWED_ORIGIN setting configured for the website hosting this page.','bad')}finally{button.disabled=false;button.textContent='Look up character'}});
+function getActiveSpecializations(data){
+  const root=data?.specializations||{};
+  const groups=root.specialization_groups||[];
+  for(const group of groups){
+    const specs=group.specializations||[];
+    const active=specs.find(s=>s.is_active===true);
+    if(active)return [active];
+  }
+  if(root.active_specialization)return [root.active_specialization];
+  if(Array.isArray(root.specializations)){
+    const active=root.specializations.find(s=>s.is_active===true);
+    return active?[active]:root.specializations;
+  }
+  return [];
+}
+function renderGear(data){
+  const root=document.getElementById('gearDetails');root.replaceChildren();
+  const items=data?.equipment?.equipped_items||data?.equipment?.items||[];
+  if(!items.length){root.textContent='The response did not contain a recognizable equipped-items list.';return}
+  items.forEach(item=>{
+    const row=document.createElement('div');row.className='upgrade';
+    const slot=document.createElement('div');slot.className='slot';slot.textContent=(item.slot?.type||item.slot?.name||'GEAR').toString().slice(0,4);
+    const info=document.createElement('div');info.className='upgrade-copy';
+    const name=document.createElement('strong');name.className='item-title';name.textContent=item.name||item.item?.name||'Unnamed item';
+    const meta=document.createElement('div');meta.className='muted';
+    meta.textContent=[item.level?.value?'Item level '+item.level.value:null,item.quality?.name,item.slot?.name].filter(Boolean).join(' · ');
+    info.append(name,meta);row.append(slot,info);root.append(row)
+  });
+  return items;
+}
+function loadItemDatabase(){
+  if(!itemDatabasePromise)itemDatabasePromise=fetch(ITEM_DATA_URL).then(r=>{if(!r.ok)throw new Error('Item database returned HTTP '+r.status);return r.json()});
+  return itemDatabasePromise;
+}
+function normalizeSlot(value){
+  const s=String(value||'').toLowerCase().replace(/[^a-z]/g,'');
+  const map={head:'Head',neck:'Neck',shoulder:'Shoulder',shoulders:'Shoulder',back:'Back',chest:'Chest',wrist:'Wrist',wrists:'Wrist',hands:'Hands',hand:'Hands',waist:'Waist',legs:'Legs',feet:'Feet',finger:'Finger',trinket:'Trinket'};
+  return map[s]||null;
+}
+function classAllowed(item,classId){
+  const mask=Number(item.class_mask);
+  if(!Number.isFinite(mask)||mask===-1||mask===0)return true;
+  return (mask & (1 << (classId-1)))!==0;
+}
+function itemScore(item){
+  const n=k=>Number(item[k]||0);
+  // Starter weights for an Affliction Warlock while leveling; these are not raid-simulation weights.
+  return n('spell_power')*1.0+n('shadow_spell_power')*1.0+n('intellect')*.55+n('stamina')*.35+n('spirit')*.15+n('hit')*.65+n('crit')*.25+n('mp5')*.12;
+}
+function currentEquippedMap(equipped){
+  const map={};
+  for(const e of equipped||[]){
+    const slot=normalizeSlot(e.slot?.type||e.slot?.name);
+    const id=Number(e.item?.id||e.id);
+    if(slot&&id)map[slot]=id;
+  }
+  return map;
+}
+async function renderRecommendations(data){
+  const out=document.getElementById('recommendationDetails'),msg=document.getElementById('recommendationStatus');
+  const recPanel=document.getElementById('recommendationPanel');
+  out.replaceChildren();recPanel.classList.remove('hidden');msg.textContent='Loading the WoW Forever item catalog…';
+  const profile=data.profile||{};
+  const level=Number(profile.level||0);
+  const className=String(profile.character_class?.name||'').toLowerCase();
+  const classIds={warrior:1,paladin:2,hunter:3,rogue:4,priest:5,shaman:7,mage:8,warlock:9,druid:11};
+  const classId=classIds[className];
+  const spec=getActiveSpecializations(data)[0];
+  const specName=String(spec?.specialization?.name||spec?.name||'').toLowerCase();
+  const isAffliction=className==='warlock'&&specName.includes('affliction');
+  if(!level||!classId){msg.textContent='Could not identify the character level or class, so recommendations cannot be calculated.';return}
+  if(!isAffliction){msg.textContent='The first recommendation profile is being calibrated for Affliction Warlocks. Your character data is displayed above; other class/spec profiles will be added next.';return}
+  try{
+    const items=await loadItemDatabase();
+    const equipped=data?.equipment?.equipped_items||data?.equipment?.items||[];
+    const equippedMap=currentEquippedMap(equipped);
+    const byId=new Map(items.map(i=>[Number(i.id),i]));
+    const candidates=items.filter(i=>{
+      const slot=normalizeSlot(i.slot);
+      const req=Number(i.required_level||0);
+      const levelHint=Number(i.level_hint||0);
+      const usableLevel=req>0?req:levelHint;
+      if(!slot||usableLevel>level||!classAllowed(i,classId))return false;
+      if(String(i.item_class||'').toLowerCase()==='armor' && !['Cloth','Miscellaneous'].includes(i.subclass))return false;
+      if(!i.source_summary)return false;
+      return true;
+    });
+    const bestBySlot=new Map();
+    for(const item of candidates){
+      const slot=normalizeSlot(item.slot);
+      const score=itemScore(item);
+      if(score<=0)continue;
+      const old=bestBySlot.get(slot);
+      if(!old||score>old.score)bestBySlot.set(slot,{item,score});
+    }
+    const upgrades=[];
+    for(const [slot,best] of bestBySlot){
+      const currentId=equippedMap[slot];
+      const current=byId.get(currentId);
+      const currentScore=current?itemScore(current):0;
+      if(currentId&&best.item.id===currentId)continue;
+      if(current&&best.score<=currentScore)continue;
+      upgrades.push({slot,...best,current,currentScore});
+    }
+    upgrades.sort((a,b)=>(b.score-b.currentScore)-(a.score-a.currentScore));
+    const top=upgrades.slice(0,5);
+    if(!top.length){msg.textContent='No clear upgrade found in the current catalog for the supported slots. This can happen when your equipped item is missing from the catalog or the data has no stronger level-eligible match.';return}
+    msg.textContent='Showing up to five possible upgrades for your level '+level+' Affliction Warlock. Ranked by a simple caster-stat score.';
+    top.forEach((u,index)=>{
+      const row=document.createElement('div');row.className='upgrade';
+      const badge=document.createElement('div');badge.className='slot';badge.textContent=String(index+1);
+      const info=document.createElement('div');info.className='upgrade-copy';
+      const name=document.createElement('div');name.className='item-title';name.textContent=u.item.name;
+      const meta=document.createElement('div');meta.className='muted';
+      const req=Number(u.item.required_level||0);
+      meta.textContent=u.slot+' · '+(req?'Requires level '+req:'No listed level requirement')+(u.current?' · Current: '+u.current.name:' · No catalog match for equipped item');
+      const source=document.createElement('div');source.className='muted';source.textContent=u.item.source_summary;
+      info.append(name,meta,source);
+      if(u.item.estimated){const tag=document.createElement('span');tag.className='tag';tag.textContent='Estimated Classic-derived data';info.append(tag)}
+      const link=document.createElement('a');link.href=u.item.wowhead||('https://www.wowhead.com/classic/item='+u.item.id);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Item details';link.className='muted';link.style.display='inline-block';link.style.marginTop='5px';info.append(link);
+      row.append(badge,info);out.append(row);
+    });
+  }catch(err){
+    msg.textContent='Could not load the item catalog: '+err.message+'. Your Armory lookup still succeeded. Please try again in a moment.';
+  }
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();const name=document.getElementById('character').value.trim();const region=document.getElementById('region').value;if(!name)return;
+  button.disabled=true;button.textContent='Looking up…';panel.classList.add('hidden');document.getElementById('recommendationPanel').classList.add('hidden');status('Contacting the WoW Forever Armory…');
+  try{
+    const url=API_BASE+'/api/character?region='+encodeURIComponent(region)+'&name='+encodeURIComponent(name);
+    const response=await fetch(url);const data=await response.json();
+    if(!response.ok||data.error)throw new Error(data.error||'Lookup failed (HTTP '+response.status+').');
+    const profile=data.profile||{};
+    document.getElementById('characterDetails').replaceChildren(
+      card('Name',get(profile,'name')),
+      card('Level',get(profile,'level')),
+      card('Class',get(profile,'character_class.name')),
+      card('Race',get(profile,'race.name')),
+      card('Realm / ruleset','WoW Forever')
+    );
+    const specs=getActiveSpecializations(data);
+    const specRoot=document.getElementById('specDetails');specRoot.replaceChildren();
+    if(specs.length){
+      specs.forEach(s=>{
+        specRoot.append(card('Active specialization',get(s,'specialization.name','name')));
+        if(s.role?.name)specRoot.append(card('Role',s.role.name));
+        if(s.specialization?.id||s.id)specRoot.append(card('Specialization ID',s.specialization?.id||s.id));
+      });
+    }else specRoot.append(card('Specialization','No active specialization was found in the returned Armory data.'));
+    const equipped=renderGear(data);
+    document.getElementById('raw').textContent=JSON.stringify(data,null,2);
+    panel.classList.remove('hidden');
+    status('Character data retrieved successfully.','good');
+    renderRecommendations(data);
+  }catch(err){
+    status('Lookup failed: '+err.message+'\n\nIf this mentions CORS or a network error, the Worker may need its ALLOWED_ORIGIN setting configured for the website hosting this page.','bad');
+  }finally{button.disabled=false;button.textContent='Look up character'}
+});
 </script></body></html>
